@@ -5,61 +5,65 @@ project_outline: [[00-project/01-project-outline]]
 ---
 
 # Többsávos podcast-videószerkesztő
-Szerző: Császár Bence
-Neptun: WD7TOP
-Témavezető: Laborci Gergely
-Projektazonosító: 2026-LG-01
 
-## A specifikáció összefoglalása
+**Szerző:** Császár Bence  
+**Neptun:** WD7TOP  
+**Témavezető:** Laborci Gergely  
+**Projektazonosító:** 2026-LG-01
 
-A projekt célja egy olyan asztali alkalmazás fejlesztése, amely több résztvevő hang- és videófelvételeinek kezelését, szinkronizálását és szerkesztését teszi lehetővé podcastok készítése során.
+---
+
+# A specifikáció összefoglalása
+
+A projekt célja egy olyan asztali alkalmazás fejlesztése, amely több résztvevő hang- és videófelvételének kezelését, szinkronizálását és szerkesztését teszi lehetővé podcastok készítése során.
 
 Az alkalmazás célja, hogy egyszerűbbé és hatékonyabbá tegye a podcastvideók utómunkáját, különösen olyan esetekben, amikor a résztvevők külön hang- és videófelvételekkel rendelkeznek.
 
-A tervezett fő funkciók:
+A tervezett fő funkciók közé tartozik a médiafájlok importálása, közös idővonalon történő kezelése, szinkronizálása, vágása, valamint a kész videó előnézete és exportálása.
 
-- Több hang- és videófájl importálása
-- Felvételek közös idővonalon történő kezelése
-- Hang- és videófelvételek szinkronizálása
-- Timeline-alapú vágás és szerkesztés
-- Több hang- és videósáv kezelése
-- Automatikus kameraváltás a beszélő személye alapján
-- Pan & Zoom funkció, amely lehetővé teszi különböző képkivágások és kameranézetek létrehozását
-- Előnézet és végleges videó exportálása
-- Projektek mentése és későbbi folytatása
+A projekt további tervezett funkciója az automatikus kameraváltás, amely a résztvevők külön mikrofonfelvételeinek hangaktivitását elemezve megpróbálja meghatározni az aktuális beszélőt, és annak kameraképét megjeleníteni.
 
-Az alkalmazás elsősorban podcastkészítők és olyan tartalomgyártók számára készül, akik több résztvevővel rögzített videókat szeretnének egyszerűbben szerkeszteni.
+A Pan & Zoom funkció lehetőséget biztosíthat különböző képkivágások és kameranézetek létrehozására, ezáltal dinamikusabb videók készítésére.
 
-## Fő felhasználói utak és követelmények
+Az alkalmazás elsősorban podcastkészítők és több résztvevővel dolgozó tartalomgyártók számára készül.
 
-A felhasználó első lépésként betöltheti a podcast során rögzített hang- és videófelvételeket. A különböző felvételek egy közös idővonalon jelennek meg, ahol lehetőség van azok időbeli összehangolására.
+---
+
+# Fő felhasználói utak és követelmények
+
+A felhasználó első lépésként betöltheti a podcast során rögzített hang- és videófelvételeket. A különböző médiaforrások egy közös idővonalon jelennek meg, ahol lehetőség van azok időbeli összehangolására.
 
 A felhasználó a felvételeket szerkesztheti, vághatja, módosíthatja az időzítésüket, valamint kiválaszthatja, hogy egy adott időszakban mely hang- és videósávok legyenek aktívak.
 
-Az alkalmazás egyik tervezett funkciója az automatikus kameraváltás. A rendszer a résztvevők külön mikrofonfelvételeinek hangaktivitását elemezheti, és ennek alapján kiválaszthatja az aktuálisan beszélő személy kameráját. A mikrofon- és kamerafelvételek összekapcsolása a felhasználó által történne.
+A tervezett automatikus kameraváltás során a rendszer a résztvevők külön mikrofonfelvételeinek hangaktivitását elemezheti. A mikrofonfelvételekhez hozzárendelt kamerák közül a rendszer az aktuális beszélőhöz tartozó kameraképet választaná ki.
 
-A kameraváltás mellett a Pan & Zoom funkció lehetőséget biztosíthat arra, hogy egy kamerafelvételből különböző képkivágások és nézetek legyenek kialakíthatók, például közelítés, távolítás vagy a kép egy adott részére történő fókuszálás.
+A Pan & Zoom funkció lehetőséget biztosítana a kameraképek különböző kivágásainak és nézeteinek kialakítására, például közelítésre, távolításra vagy a kép egy adott részére történő fókuszálásra.
 
-A felhasználó a szerkesztés során folyamatos előnézetben ellenőrizheti a végeredményt, majd a kész projektet egyetlen videófájlként exportálhatja.
+A felhasználó a szerkesztés során előnézetben ellenőrizheti a végeredményt, majd a kész projektet egyetlen videófájlként exportálhatja.
 
-Fontos követelmények:
+Főbb követelmények:
 
-- Átlátható és könnyen használható kezelőfelület
+- Több hang- és videófájl importálásának lehetősége
 - Több médiaforrás egyidejű kezelése
-- Megfelelő szinkronizáció
-- Pontos és megbízható vágási lehetőségek
-- Stabil lejátszás és előnézet
-- Hatékony erőforrás-felhasználás
-- Projekt mentési és visszatöltési lehetőség
+- Felvételek szinkronizálása
+- Timeline-alapú vágás és szerkesztés
+- Hang- és videósávok kezelése
+- Automatikus kameraváltás
+- Pan & Zoom lehetőség
+- Előnézet biztosítása
+- Kész videó exportálása
+- Projektek mentése és későbbi folytatása
 - Manuális módosítás lehetősége az automatikus kameraváltások mellett
 
-## Kezdeti technikai javaslat
+---
+
+# Kezdeti technikai javaslat
 
 A projekt megvalósításához egy asztali alkalmazás fejlesztése a cél.
 
-A felhasználói felület kialakításához egy modern, komponensalapú technológia alkalmazása tervezett. Az alkalmazás működéséhez szükséges médiafeldolgozási feladatokat egy külön erre alkalmas technológia végezné.
+A felhasználói felület kialakításához egy modern, komponensalapú technológia alkalmazása tervezett. Az alkalmazás médiafeldolgozási feladatait egy külön erre alkalmas technológia végezné.
 
-A vizsgálni kívánt technológiai lehetőségek között szerepel:
+A jelenlegi technológiai elképzelések:
 
 - Electron az asztali alkalmazás kialakításához
 - JavaScript vagy TypeScript az alkalmazás logikájához
@@ -75,7 +79,9 @@ A Pan & Zoom funkció a videó képkivágásának és megjelenítési paraméter
 
 A technológiai döntések véglegesítése előtt szükséges megvizsgálni a különböző megoldások teljesítményét, kompatibilitását, memóriahasználatát és a több médiaforrás egyidejű kezelésének lehetőségeit.
 
-## A 2. félév megvalósítási terve
+---
+
+# A 2. félév megvalósítási terve
 
 A fejlesztés az alkalmazás alapjainak kialakításával kezdődne, majd fokozatosan kerülne sor a funkciók implementálására.
 
@@ -93,7 +99,11 @@ Tervezett fejlesztési lépések:
 
 A fejlesztés során az egyes funkciók fokozatosan kerülnének megvalósításra, így a projekt már korai szakaszában rendelkezne egy működő alapverzióval.
 
-## Nyitott kockázatok és következő lépések
+A fejlesztés elsődleges célja egy stabil, alapvető szerkesztési funkciókat biztosító alkalmazás elkészítése, amely később további automatizált funkciókkal bővíthető.
+
+---
+
+# Nyitott kockázatok és következő lépések
 
 A projekt megvalósítása során több technikai kihívás is felmerülhet.
 
