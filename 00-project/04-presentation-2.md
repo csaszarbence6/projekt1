@@ -1,9 +1,4 @@
 
-
----
-project_outline: "[[00-project/01-project-outline]]"
----
-
 <!-- @slide Címlap -->
 
 <!-- @set-align center -->
