@@ -117,7 +117,6 @@ A technológiák kiválasztása tesztelés és összehasonlítás alapján tört
 
 ## Következő lépések
 
-- Funkciók pontosítása konzultáción.
 - MVP meghatározása.
 - Technológiák tesztelése.
 - Adatmodell kialakítása.
