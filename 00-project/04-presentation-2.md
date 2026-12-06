@@ -86,49 +86,32 @@ A cél egy olyan asztali podcast-videószerkesztő létrehozása, amely egyszer�
 
 # Kameraváltás programozási logikája
 
-A kiválasztott kameranézetet és annak időpontját a program egy adatszerkezetben tárolja.
+A program eltárolja a kiválasztott kameranézetet és a váltás időpontját.
 
-## TypeScript – egyszerű megvalósítási példa
+## TypeScript – megvalósítási példa
 
 ```typescript
 type CameraView = 1 | 2 | 3 | 4;
 
-interface CameraChange {
+type CameraChange = {
     time: number;
     view: CameraView;
-}
+};
 
 const cameraChanges: CameraChange[] = [];
 
-function changeCameraView(
-    view: CameraView,
-    timelinePosition: number
-): void {
-    cameraChanges.push({
-        time: timelinePosition,
-        view: view
-    });
+function changeCameraView(view: CameraView, time: number) {
+    cameraChanges.push({ time, view });
 }
 ```
 
-## Példa a tárolt adatokra
+## Működés
 
-```json
-{
-  "cameraChanges": [
-    { "time": 0, "view": 1 },
-    { "time": 12, "view": 2 },
-    { "time": 18.5, "view": 3 },
-    { "time": 27, "view": 1 }
-  ]
-}
-```
+- `view`: a kiválasztott kameranézet (1–4).
+- `time`: a váltás időpontja az idővonalon.
+- A program minden váltást eltárol a projekt adatai között.
 
-**Lényeg:** a program nemcsak átvált a kiválasztott nézetre, hanem a váltás időpontját is eltárolja. Ezekből az adatokból később összeállítható a végleges videó.
-
----
-
-<!-- @slide Megvalósítási terv és ütemezés -->
+**Az eltárolt adatok alapján később előállíthatók az FFmpeg renderelési utasításai.**
 
 # Megvalósítási terv és ütemezés
 
