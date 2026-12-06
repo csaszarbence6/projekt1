@@ -1,4 +1,3 @@
-
 <!-- @slide Címlap -->
 
 <!-- @set-align center -->
@@ -23,102 +22,156 @@ Projektazonosító: 2026-LG-01
 
 # A specifikáció összefoglalása
 
-A cél egy olyan podcast-videószerkesztő létrehozása, amely egyszerűbbé teszi a több résztvevős felvételek utómunkáját.
+A cél egy olyan asztali podcast-videószerkesztő létrehozása, amely egyszerűbbé teszi a több résztvevős felvételek utómunkáját.
 
 - Többsávos hang- és videókezelés.
 - Közös idővonal és szinkronizálás.
-- Vágás és hangsávkezelés.
-- Automatikus kameraváltás.
-- Pan & Zoom funkció.
-- Előnézet és videóexport.
+- Felvételek vágása és hangsávkezelés.
+- Négy előre definiált, számozott kameranézet.
+- Manuális kameraváltás egyetlen gombnyomással.
+- Pan & Zoom, előnézet és videóexport.
 
 ---
 
-<!-- @slide Fő felhasználói utak és követelmények -->
+<!-- @slide Felhasználói folyamat és kameranézetek -->
 
-# Fő felhasználói utak és követelmények
+# Felhasználói folyamat és kameranézetek
 
 <!-- @columns 2 4 -->
 
-## Alap munkafolyamat
+## Alapvető munkafolyamat
 
-- Médiafájlok importálása.
-- Résztvevők és források összekapcsolása.
-- Felvételek szinkronizálása.
-- Timeline-alapú szerkesztés.
-- Exportálás.
+1. Médiafájlok importálása.
+2. Résztvevők és források összekapcsolása.
+3. Felvételek szinkronizálása.
+4. Szerkesztés a közös idővonalon.
+5. Kameranézetek kiválasztása.
+6. Projekt mentése és videó exportálása.
 
 <!-- @col-break -->
 
-## Tervezett automatizálás
+## Kameranézetek
 
-- Beszélő felismerése hangaktivitás alapján.
-- Automatikus kameraváltás.
-- Kameranézetek módosítása.
-- Manuális felülbírálás lehetősége.
-
----
-
-<!-- @slide Kezdeti technikai javaslat -->
-
-# Kezdeti technikai javaslat
-
-- **Electron** – asztali alkalmazás.
-- **TypeScript / JavaScript** – alkalmazáslogika.
-- **FFmpeg** – médiafeldolgozás és renderelés.
-- Közös idővonal-alapú adatmodell.
-- Hangaktivitás-elemzés az automatikus kameraváltáshoz.
-
-A technológiák kiválasztása tesztelés és összehasonlítás alapján történik.
+- **1–4:** előre definiált kameranézetek.
+- A felhasználó gombnyomással válthat közöttük.
+- A váltások időpontját a program eltárolja.
+- Később automatikus váltás is megvalósítható mikrofonaktivitás alapján.
 
 ---
 
-<!-- @slide A 2. félév megvalósítási terve -->
+<!-- @slide Technológiai háttér és rendszerfelépítés -->
 
-# A 2. félév megvalósítási terve
+# Technológiai háttér és rendszerfelépítés
+
+| Technológia | Feladat |
+|---|---|
+| Tauri 2 | Asztali alkalmazás |
+| TypeScript | Kezelőfelület és szerkesztési logika |
+| Rust | Háttérműveletek és folyamatkezelés |
+| JSON | Projektadatok tárolása |
+| FFmpeg | Médiafeldolgozás és renderelés |
+
+## A rendszer működése
+
+**Kezelőfelület → TypeScript → JSON → Rust → FFmpeg**
+
+- A felhasználói műveletek a JSON projektadatokat módosítják.
+- A program a JSON alapján előállítja a szükséges FFmpeg-parancsokat.
+- A Rust háttérfolyamat elindítja és felügyeli a renderelést.
+- Az eredeti médiafájlok változatlanul megmaradnak.
+
+---
+
+<!-- @slide Kameraváltás programozási logikája -->
+
+# Kameraváltás programozási logikája
+
+A kiválasztott kameranézetet és annak időpontját a program egy adatszerkezetben tárolja.
+
+## TypeScript – egyszerű megvalósítási példa
+
+```typescript
+type CameraView = 1 | 2 | 3 | 4;
+
+interface CameraChange {
+    time: number;
+    view: CameraView;
+}
+
+const cameraChanges: CameraChange[] = [];
+
+function changeCameraView(
+    view: CameraView,
+    timelinePosition: number
+): void {
+    cameraChanges.push({
+        time: timelinePosition,
+        view: view
+    });
+}
+```
+
+## Példa a tárolt adatokra
+
+```json
+{
+  "cameraChanges": [
+    { "time": 0, "view": 1 },
+    { "time": 12, "view": 2 },
+    { "time": 18.5, "view": 3 },
+    { "time": 27, "view": 1 }
+  ]
+}
+```
+
+**Lényeg:** a program nemcsak átvált a kiválasztott nézetre, hanem a váltás időpontját is eltárolja. Ezekből az adatokból később összeállítható a végleges videó.
+
+---
+
+<!-- @slide Megvalósítási terv és ütemezés -->
+
+# Megvalósítási terv és ütemezés
+
+| Időszak | Fejlesztési feladat |
+|---|---|
+| 1–2. hét | Tauri 2, TypeScript és Rust alapok |
+| 3–4. hét | Kezelőfelület, médiaimportálás, JSON |
+| 5–6. hét | Többsávos idővonal és szerkesztés |
+| 7. hét | Szinkronizálás, mentés és visszatöltés |
+| 8–9. hét | FFmpeg-integráció és alapvető export |
+| 10–11. hét | Kameranézet-váltás, Pan & Zoom |
+| 12–13. hét | Automatikus kameraváltás |
+| 14. hét | Tesztelés, hibajavítás és bemutató |
+
+**Fejlesztési prioritás:** először a működő manuális szerkesztés és export, ezt követően az automatikus funkciók.
+
+---
+
+<!-- @slide Kockázatok és várható eredmény -->
+
+# Kockázatok és várható eredmény
 
 <!-- @columns 2 4 -->
 
-## Alapfunkciók
+## Főbb technikai kihívások
 
-- Alkalmazás és kezelőfelület.
-- Médiaimportálás.
-- Timeline kialakítása.
-- Szinkronizálás és vágás.
-- Hang- és videóelőnézet.
-
-<!-- @col-break -->
-
-## További funkciók
-
-- Automatikus kameraváltás.
-- Pan & Zoom.
-- Renderelés és export.
-- Projektmentés és visszatöltés.
-- Tesztelés és optimalizálás.
-
----
-
-<!-- @slide Nyitott kockázatok és következő lépések -->
-
-# Nyitott kockázatok és következő lépések
-
-<!-- @columns 2 4 -->
-
-## Nyitott kockázatok
-
-- Több médiaforrás teljesítményigénye.
-- Renderelési idő.
-- Szinkronizálási pontosság.
+- Több médiaforrás egyidejű kezelése.
+- Szinkronizálás pontossága.
+- Renderelési idő és erőforrásigény.
+- TypeScript és Rust közötti kommunikáció.
+- FFmpeg-parancsok helyes generálása.
 - Automatikus kameraváltás megbízhatósága.
-- Több beszélő egyidejű kezelése.
 
 <!-- @col-break -->
 
-## Következő lépések
+## A projekt célja
 
-- MVP meghatározása.
-- Technológiák tesztelése.
-- Adatmodell kialakítása.
-- Prototípus fejlesztése.
+Egy olyan működő asztali alkalmazás elkészítése, amely képes:
 
+- Több hang- és videóforrás kezelésére.
+- Idővonal-alapú szerkesztésre.
+- Manuális kameranézet-váltásra.
+- Projektadatok mentésére és visszatöltésére.
+- A kész videó FFmpeg segítségével történő exportálására.
+
+Az automatikus kameraváltás a megvalósítás során továbbfejlesztési cél.
