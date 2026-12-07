@@ -76,10 +76,6 @@ Az automatizálás továbbfejlesztési cél.
 | JSON | Projektadatok |
 | FFmpeg | Videófeldolgozás |
 
-**Adatfolyam:**
-
-Felület → JSON → Rust → FFmpeg
-
 ---
 
 <!-- @slide Kameraváltás programozási logikája -->
