@@ -1,3 +1,7 @@
+---
+project_outline: "[[00-project/01-project-outline]]"
+---
+
 <!-- @slide Címlap -->
 
 <!-- @set-align center -->
@@ -87,8 +91,6 @@ A cél egy olyan asztali podcast-videószerkesztő létrehozása, amely egyszer�
 # Kameraváltás programozási logikája
 
 A program eltárolja a kiválasztott kameranézetet és a váltás időpontját.
-
-**TypeScript – megvalósítási példa**
 
 ```typescript
 type CameraView = 1 | 2 | 3 | 4;
