@@ -22,64 +22,63 @@ Projektazonosító: 2026-LG-01
 
 ---
 
-<!-- @slide A specifikáció összefoglalása -->
+<!-- @slide A projekt célja -->
 
-# A specifikáció összefoglalása
+# A projekt célja
 
-Egy asztali alkalmazás fejlesztése több résztvevős podcastfelvételek egyszerűbb szerkesztésére.
+Egy asztali alkalmazás fejlesztése több résztvevős podcastfelvételek szerkesztésére.
 
-- Többsávos hang- és videókezelés.
+- Több hang- és videóforrás kezelése.
 - Közös idővonal és szinkronizálás.
-- Felvételek vágása és hangsávkezelés.
-- Négy számozott kameranézet (1–4).
-- Manuális kameraváltás gombnyomással.
-- Előnézet és videóexport.
+- Felvételek vágása.
+- Négy számozott kameranézet.
+- Manuális kameraváltás.
+- Videóexport.
 
 ---
 
-<!-- @slide Felhasználói folyamat és kameranézetek -->
+<!-- @slide Kameranézetek és felhasználás -->
 
-# Felhasználói folyamat és kameranézetek
+# Kameranézetek és felhasználás
 
 <!-- @columns 2 4 -->
 
-## Munkafolyamat
+## Manuális vezérlés
 
-1. Médiafájlok importálása.
-2. Résztvevők és források összekapcsolása.
-3. Felvételek szinkronizálása.
-4. Szerkesztés az idővonalon.
-5. Kameranézetek kiválasztása.
-6. Projekt mentése és exportálása.
+- 1-es nézet
+- 2-es nézet
+- 3-as nézet
+- 4-es nézet
+
+A felhasználó gombnyomással vált a nézetek között.
 
 <!-- @col-break -->
 
-## Kameranézetek
+## További lehetőség
 
-- Négy előre beállított nézet.
-- Váltás az 1–4 gombokkal.
-- Váltási időpontok tárolása.
-- Automatikus váltás mikrofonaktivitás alapján – továbbfejlesztési cél.
+- Mikrofonaktivitás figyelése.
+- Beszélő felismerése.
+- Automatikus kameraváltás.
+
+Az automatizálás továbbfejlesztési cél.
 
 ---
 
-<!-- @slide Technológiai háttér és rendszerfelépítés -->
+<!-- @slide Technológiai háttér -->
 
-# Technológiai háttér és rendszerfelépítés
+# Technológiai háttér
 
 | Technológia | Feladat |
 |---|---|
 | Tauri 2 | Asztali alkalmazás |
-| TypeScript | Felület és programlogika |
-| Rust | Háttérfolyamatok |
+| TypeScript | Felület és logika |
+| Rust | Háttérműveletek |
 | JSON | Projektadatok |
 | FFmpeg | Videófeldolgozás |
 
-## Adatfeldolgozási folyamat
+**Adatfolyam:**
 
-**Kezelőfelület → JSON → Rust → FFmpeg**
-
-A program a JSON projektadatokból állítja elő a rendereléshez szükséges FFmpeg-parancsokat.
+Felület → JSON → Rust → FFmpeg
 
 ---
 
@@ -87,7 +86,7 @@ A program a JSON projektadatokból állítja elő a rendereléshez szükséges F
 
 # Kameraváltás programozási logikája
 
-A kiválasztott nézetet és a váltás időpontját a program eltárolja.
+A program eltárolja a kiválasztott nézetet és annak időpontját.
 
 ```typescript
 type CameraView = 1 | 2 | 3 | 4;
@@ -98,50 +97,42 @@ function changeView(view: CameraView, time: number) {
 }
 ```
 
-**Példa:** a felhasználó a 2-es nézetre vált a 12. másodpercben. A program ezt az időpontot és a nézet azonosítóját eltárolja a projektben.
+**A váltások később a JSON projektfájlba menthetők.**
 
 ---
 
-<!-- @slide Megvalósítási terv és ütemezés -->
+<!-- @slide Megvalósítási ütemterv -->
 
-# Megvalósítási terv és ütemezés
+# Megvalósítási ütemterv
 
-| Időszak | Fejlesztési feladat |
+| Időszak | Feladat |
 |---|---|
-| 1–2. hét | Tauri 2, TypeScript, Rust |
-| 3–6. hét | Felület, médiaimport, JSON, idővonal |
-| 7–9. hét | Szinkronizálás, FFmpeg, export |
-| 10–11. hét | Kameraváltás és Pan & Zoom |
-| 12–14. hét | Automatikus váltás, tesztelés, javítás |
-
-**Prioritás:** először a manuális szerkesztés és export működjön, utána következzen az automatizálás.
+| 1–3. hét | Tauri, TypeScript, Rust, kezelőfelület |
+| 4–6. hét | Médiaimportálás, JSON, idővonal |
+| 7–9. hét | Szinkronizálás és FFmpeg-export |
+| 10–11. hét | Manuális kameraváltás, Pan & Zoom |
+| 12–14. hét | Automatizálás és tesztelés |
 
 ---
 
-<!-- @slide Kockázatok és várható eredmény -->
+<!-- @slide Várható eredmény és kockázatok -->
 
-# Kockázatok és várható eredmény
+# Várható eredmény és kockázatok
 
 <!-- @columns 2 4 -->
 
-## Technikai kihívások
+## Várható eredmény
 
-- Több médiaforrás kezelése.
-- Pontos szinkronizálás.
-- Renderelési teljesítmény.
-- TypeScript–Rust kommunikáció.
-- FFmpeg-parancsok generálása.
+- Többsávos szerkesztés.
+- Manuális kameraváltás.
+- Projektmentés és visszatöltés.
+- Videóexport.
 
 <!-- @col-break -->
 
-## Elvárt eredmény
+## Főbb kihívások
 
-Egy működő asztali alkalmazás, amely:
-
-- Több hang- és videóforrást kezel.
-- Idővonalon teszi lehetővé a szerkesztést.
-- Manuális kameraváltást biztosít.
-- Menteni és visszatölteni tudja a projekteket.
-- Kész videót exportál FFmpeg segítségével.
-
-Az automatikus kameraváltás továbbfejlesztési cél.
+- Médiaforrások szinkronizálása.
+- Renderelési teljesítmény.
+- FFmpeg-integráció.
+- Automatikus váltás megbízhatósága.
