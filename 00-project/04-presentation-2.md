@@ -86,23 +86,18 @@ A cél egy olyan asztali podcast-videószerkesztő létrehozása, amely egyszer�
 
 # Kameraváltás programozási logikája
 
-A program eltárolja a kiválasztott kameranézetet és a váltás időpontját.
-
-## TypeScript – megvalósítási példa
+A program rögzíti a kiválasztott kameranézetet és annak időpontját.
 
 ```typescript
 type CameraView = 1 | 2 | 3 | 4;
-
-type CameraChange = {
-    time: number;
-    view: CameraView;
-};
-
-const cameraChanges: CameraChange[] = [];
-
-function changeCameraView(view: CameraView, time: number) {
-    cameraChanges.push({ time, view });
+type CameraChange = { time: number; view: CameraView };
+const changes: CameraChange[] = [];
+function changeView(view: CameraView, time: number) {
+    changes.push({ time, view });
 }
+```
+
+**Eredmény:** a kameraváltások időrendben tárolhatók a JSON projektfájlban.
 ```
 
 ## Működés
