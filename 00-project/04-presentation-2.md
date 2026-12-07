@@ -1,3 +1,4 @@
+```markdown
 <!-- @slide Címlap -->
 
 <!-- @set-align center -->
@@ -75,8 +76,8 @@ A cél egy olyan asztali podcast-videószerkesztő létrehozása, amely egyszer�
 
 **Kezelőfelület → TypeScript → JSON → Rust → FFmpeg**
 
-- A felhasználói műveletek a JSON projektadatokat módosítják.
-- A program a JSON alapján előállítja a szükséges FFmpeg-parancsokat.
+- A felhasználói műveletek módosítják a projektadatokat.
+- A JSON alapján a program előállítja az FFmpeg-parancsokat.
 - A Rust háttérfolyamat elindítja és felügyeli a renderelést.
 - Az eredeti médiafájlok változatlanul megmaradnak.
 
@@ -90,23 +91,30 @@ A program rögzíti a kiválasztott kameranézetet és annak időpontját.
 
 ```typescript
 type CameraView = 1 | 2 | 3 | 4;
-type CameraChange = { time: number; view: CameraView };
+
+type CameraChange = {
+    time: number;
+    view: CameraView;
+};
+
 const changes: CameraChange[] = [];
+
 function changeView(view: CameraView, time: number) {
     changes.push({ time, view });
 }
-```
-
-**Eredmény:** a kameraváltások időrendben tárolhatók a JSON projektfájlban.
 ```
 
 ## Működés
 
 - `view`: a kiválasztott kameranézet (1–4).
 - `time`: a váltás időpontja az idővonalon.
-- A program minden váltást eltárol a projekt adatai között.
+- A váltások a projektadatok között tárolhatók.
 
-**Az eltárolt adatok alapján később előállíthatók az FFmpeg renderelési utasításai.**
+**Az adatok alapján később előállíthatók az FFmpeg renderelési utasításai.**
+
+---
+
+<!-- @slide Megvalósítási terv és ütemezés -->
 
 # Megvalósítási terv és ütemezés
 
@@ -152,4 +160,5 @@ Egy olyan működő asztali alkalmazás elkészítése, amely képes:
 - Projektadatok mentésére és visszatöltésére.
 - A kész videó FFmpeg segítségével történő exportálására.
 
-Az automatikus kameraváltás a megvalósítás során továbbfejlesztési cél.
+Az automatikus kameraváltás továbbfejlesztési cél.
+```
