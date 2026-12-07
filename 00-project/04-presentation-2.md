@@ -1,4 +1,3 @@
-```markdown
 <!-- @slide Címlap -->
 
 <!-- @set-align center -->
@@ -87,30 +86,25 @@ A cél egy olyan asztali podcast-videószerkesztő létrehozása, amely egyszer�
 
 # Kameraváltás programozási logikája
 
-A program rögzíti a kiválasztott kameranézetet és annak időpontját.
+A program eltárolja a kiválasztott kameranézetet és a váltás időpontját.
+
+**TypeScript – megvalósítási példa**
 
 ```typescript
 type CameraView = 1 | 2 | 3 | 4;
-
-type CameraChange = {
-    time: number;
-    view: CameraView;
-};
-
+type CameraChange = { time: number; view: CameraView };
 const changes: CameraChange[] = [];
-
 function changeView(view: CameraView, time: number) {
     changes.push({ time, view });
 }
 ```
 
-## Működés
+## A működés lényege
 
-- `view`: a kiválasztott kameranézet (1–4).
+- `view`: a kiválasztott kameranézet.
 - `time`: a váltás időpontja az idővonalon.
-- A váltások a projektadatok között tárolhatók.
-
-**Az adatok alapján később előállíthatók az FFmpeg renderelési utasításai.**
+- A váltásokat a program eltárolja a projektadatok között.
+- Ezekből később előállíthatók az FFmpeg renderelési utasításai.
 
 ---
 
@@ -161,4 +155,3 @@ Egy olyan működő asztali alkalmazás elkészítése, amely képes:
 - A kész videó FFmpeg segítségével történő exportálására.
 
 Az automatikus kameraváltás továbbfejlesztési cél.
-```
